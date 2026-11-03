@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-console.log('produtos');
-=======
 // 1. REFERÊNCIAS DOS ELEMENTOS HTML
 const prodForm = document.querySelector('#prod-form');
 const prodName = document.querySelector('#prod-name');
@@ -109,5 +106,3 @@ document.querySelectorAll(`input[type="${type}"]`).forEach((input) => {
     }
   });
 });
-
->>>>>>> develop
