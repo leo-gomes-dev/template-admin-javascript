@@ -8,6 +8,9 @@ const userAdmin = document.querySelector('#user-admin');
 const table = document.querySelector('#table-users-body');
 let linhaEmEdicao = null;
 
+// Inicialização: Carrega os dados salvos ao abrir a página
+document.addEventListener('DOMContentLoaded', carregarDadosDoLocalStorage);
+
 if (userForm) {
   userForm.addEventListener('submit', saveData);
 }
@@ -31,37 +34,35 @@ function saveData(e) {
     alert('Usuário atualizado com sucesso!');
   } else {
     // cadastrando novo..
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>
-                <button type="button" class="btn-excluir">Excluir</button>
-                <button type="button" class="btn-editar">Editar</button>
-            </td>
-        `;
-
-    const celulas = obterDadosDaLinha(tr);
-    celulas[0].textContent = 'Foto';
-    celulas[1].textContent = name;
-    celulas[2].textContent = email;
-    celulas[3].textContent = admin;
-
-    table.appendChild(tr);
-
-    const btnExcluir = tr.querySelector('.btn-excluir');
-    const btnEditar = tr.querySelector('.btn-editar');
-
-    btnExcluir.addEventListener('click', () => deletar(tr));
-    btnEditar.addEventListener('click', () => editar(tr));
-
+    adicionarLinhaNaTabela(name, email, admin);
     alert('Usuário cadastrado com sucesso!');
   }
 
   userForm.reset();
-  atualizarEstatisticas();
+  atualizarEstatisticasESalvar();
+}
+
+// Função auxiliar para criar e injetar a linha na tabela HTML
+function adicionarLinhaNaTabela(name, email, admin) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+        <td>Foto</td>
+        <td>${name}</td>
+        <td>${email}</td>
+        <td>${admin}</td>
+        <td>
+            <button type="button" class="btn-excluir">Excluir</button>
+            <button type="button" class="btn-editar">Editar</button>
+        </td>
+    `;
+
+  const btnExcluir = tr.querySelector('.btn-excluir');
+  const btnEditar = tr.querySelector('.btn-editar');
+
+  btnExcluir.addEventListener('click', () => deletar(tr));
+  btnEditar.addEventListener('click', () => editar(tr));
+
+  table.appendChild(tr);
 }
 
 // Obter os dados das células da linha
@@ -72,7 +73,7 @@ function obterDadosDaLinha(tr) {
 // Deletar usuário
 function deletar(tr) {
   const celulas = obterDadosDaLinha(tr);
-  const nomeUsuario = celulas[1] ? celulas[1].textContent : '';
+  const nomeUsuario = celulas ? celulas[1].textContent : '';
   const confirmDelete = confirm(
     `Deseja realmente excluir o usuário ${nomeUsuario}?`,
   );
@@ -80,7 +81,7 @@ function deletar(tr) {
   if (confirmDelete) {
     tr.remove();
     alert('Usuário excluído com sucesso!');
-    atualizarEstatisticas();
+    atualizarEstatisticasESalvar();
   }
 }
 
@@ -93,6 +94,44 @@ function editar(tr) {
   userAdmin.checked = dados[3].textContent === 'Sim';
 }
 
+// MÓDULO DE PERSISTÊNCIA: Salva a tabela atual no LocalStorage
+function salvarNoLocalStorage() {
+  const linhas = table.querySelectorAll('tr');
+  const usuarios = [];
+
+  linhas.forEach((linha) => {
+    const colunas = obterDadosDaLinha(linha);
+    if (colunas && colunas.length >= 4) {
+      usuarios.push({
+        name: colunas[1].textContent,
+        email: colunas[2].textContent,
+        admin: colunas[3].textContent,
+      });
+    }
+  });
+
+  localStorage.setItem('usuarios_dashboard', JSON.stringify(usuarios));
+}
+
+// MÓDULO DE PERSISTÊNCIA: Recupera os dados ao atualizar a página
+function carregarDadosDoLocalStorage() {
+  const dadosSalvos = localStorage.getItem('usuarios_dashboard');
+  if (dadosSalvos) {
+    const usuarios = JSON.parse(dadosSalvos);
+    table.innerHTML = ''; // Limpa a tabela antes de reconstruir
+    usuarios.forEach((user) => {
+      adicionarLinhaNaTabela(user.name, user.email, user.admin);
+    });
+  }
+  atualizarEstatisticas(); // Calcula os totais iniciais
+}
+
+// Atualiza o painel visual e grava as alterações no disco local
+function atualizarEstatisticasESalvar() {
+  atualizarEstatisticas();
+  salvarNoLocalStorage();
+}
+
 // ATUALIZAR AS ESTATÍSTICAS DO PAINEL
 function atualizarEstatisticas() {
   const linhas = table.querySelectorAll('tr');
@@ -101,7 +140,7 @@ function atualizarEstatisticas() {
 
   linhas.forEach((linha) => {
     const colunas = obterDadosDaLinha(linha);
-    if (colunas[3] && colunas[3].textContent === 'Sim') {
+    if (colunas && colunas[3] && colunas[3].textContent === 'Sim') {
       adminCount++;
     }
   });
