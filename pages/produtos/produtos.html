@@ -82,6 +82,7 @@
           <aside class="right-column">
             <section class="box border-top-green">
               <div class="box-header"><h3>Novo Item</h3></div>
+<<<<<<< HEAD
               <form id="product-form" class="box-body">
                 <div class="form-group">
                   <label for="prod-name">Nome do Produto</label
@@ -94,6 +95,27 @@
                 <div class="form-group">
                   <label for="prod-qty">Quantidade</label
                   ><input type="number" id="prod-qty" required />
+=======
+              <form id="prod-form" class="box-body">
+                <div class="form-group">
+                  <label for="prod-name">Nome do Produto</label
+                  ><input type="text" id="prod-name" />
+                </div>
+
+                <div class="form-group">
+                  <label for="prod-price">Preço Unitário</label
+                  ><input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    id="prod-price"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="prod-qty">Quantidade</label
+                  ><input type="number" min="0" id="prod-qty" required />
+>>>>>>> develop
                 </div>
                 <button type="submit" class="btn-submit bg-green">
                   Adicionar ao Estoque

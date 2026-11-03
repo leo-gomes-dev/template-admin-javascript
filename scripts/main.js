@@ -14,7 +14,10 @@ if (form) {
 }
 
 // 3. FUNÇÃO DE LOGIN
+<<<<<<< HEAD
 
+=======
+>>>>>>> develop
 function loginUser(e) {
   // Impedir que a página seja recarregada ao enviar o formulário.
   e.preventDefault();

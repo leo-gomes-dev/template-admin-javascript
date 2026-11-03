@@ -11,7 +11,11 @@ git clone https://github.com/leo-gomes-dev/template-admin-poo-javascript.git
 cd template-admin-poo-javascript
 ```
 
+<<<<<<< HEAD
 O código-fonte está no [GitHub](https://github.com/leo-gomes-dev/template-admin-javascript.git).
+=======
+O código-fonte está no [GitHub](https://github.com/leo-gomes-dev/template-admin-poo-javascript).
+>>>>>>> develop
 
 ## Como executar
 

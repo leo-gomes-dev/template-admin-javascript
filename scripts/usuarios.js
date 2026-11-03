@@ -14,15 +14,26 @@ if (userForm) {
   userForm.addEventListener('submit', saveData);
 }
 
+<<<<<<< HEAD
+=======
+// obter os dados
+
+>>>>>>> develop
 function saveData(e) {
   e.preventDefault();
 
   let name = userName.value.trim();
   let email = userEmail.value.trim();
+<<<<<<< HEAD
   let admin = userAdmin.checked ? 'Sim' : 'Não';
 
   if (linhaEmEdicao) {
     // editando..
+=======
+  let admin = userAdmin && userAdmin.checked ? 'Sim' : 'Não';
+
+  if (linhaEmEdicao) {
+>>>>>>> develop
     const dados = obterDadosDaLinha(linhaEmEdicao);
 
     dados[0].textContent = 'Foto';
@@ -31,9 +42,15 @@ function saveData(e) {
     dados[3].textContent = admin;
 
     linhaEmEdicao = null;
+<<<<<<< HEAD
     alert('Usuario atualizado com sucesso!');
   } else {
     let tr = document.createElement('tr');
+=======
+    alert('Editado com sucesso');
+  } else {
+    const tr = document.createElement('tr');
+>>>>>>> develop
 
     tr.innerHTML = `
       <td></td>
@@ -46,20 +63,32 @@ function saveData(e) {
       </td>
     `;
 
+<<<<<<< HEAD
     const celulas = tr.querySelectorAll('td');
+=======
+    const celulas = obterDadosDaLinha(tr);
+>>>>>>> develop
 
     celulas[0].textContent = 'Foto';
     celulas[1].textContent = name;
     celulas[2].textContent = email;
     celulas[3].textContent = admin;
 
+<<<<<<< HEAD
+=======
+    table.appendChild(tr);
+
+>>>>>>> develop
     const btnExcluir = tr.querySelector('.btn-excluir');
     const btnEditar = tr.querySelector('.btn-editar');
 
     btnExcluir.addEventListener('click', () => deletar(tr));
     btnEditar.addEventListener('click', () => editar(tr));
 
+<<<<<<< HEAD
     table.appendChild(tr);
+=======
+>>>>>>> develop
     alert('Usuario cadastrado');
   }
 
@@ -68,13 +97,17 @@ function saveData(e) {
   atualizarEstatisticas();
 }
 
+<<<<<<< HEAD
 // obter os dados
+=======
+>>>>>>> develop
 function obterDadosDaLinha(tr) {
   return tr.querySelectorAll('td');
 }
 
 // Deletar
 function deletar(tr) {
+<<<<<<< HEAD
   tr.remove();
 
   console.log('Usuário deletado:', tr);
@@ -82,6 +115,27 @@ function deletar(tr) {
   atualizarEstatisticas();
 }
 
+=======
+  const celulas = obterDadosDaLinha(tr);
+
+  const nomeUsuario = celulas[1] !== "" ? celulas[1].textContent : "";
+  const confirmDelete = confirm(`Deseja realmente excluir o usuario ${nomeUsuario}`)
+ 
+  if (confirmDelete) {
+
+    tr.remove();
+    alert('Usuário excluído com sucesso!');
+    
+  }
+
+
+}
+
+
+
+// atualizarEstatisticas();
+
+>>>>>>> develop
 // Editar
 function editar(tr) {
   linhaEmEdicao = tr;
@@ -114,6 +168,7 @@ function atualizarEstatisticas() {
   if (totalUsuarios) totalUsuarios.textContent = total;
   if (totalAdmin) totalAdmin.textContent = adminCount;
 }
+<<<<<<< HEAD
 
 // 8. ATUALIZAR AS ESTATÍSTICAS DO PAINEL
 
@@ -143,3 +198,5 @@ function atualizarEstatisticas() {
 
 // Evitar incrementar ou diminuir manualmente sem verificar
 // o estado atual da tabela. Recalcular os totais evita erros.
+=======
+>>>>>>> develop

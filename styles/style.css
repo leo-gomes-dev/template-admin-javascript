@@ -16,7 +16,11 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+<<<<<<< HEAD
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+=======
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+>>>>>>> develop
 }
 
 body.login-page {
@@ -95,9 +99,21 @@ body.login-page {
   transform: translateY(-50%);
   color: #999999;
 }
+<<<<<<< HEAD
 .input-icon i { font-style: normal; }
 .fa-envelope::before { content: "✉"; }
 .fa-lock::before { content: "▣"; }
+=======
+.input-icon i {
+  font-style: normal;
+}
+.fa-envelope::before {
+  content: '✉';
+}
+.fa-lock::before {
+  content: '▣';
+}
+>>>>>>> develop
 
 /* Ações Inferiores */
 .login-actions {
@@ -147,9 +163,32 @@ body.login-page {
   text-decoration: none;
   font-weight: 600;
 }
+<<<<<<< HEAD
 .login-help { margin-top: 16px; color: var(--text-muted); font-size: 12px; line-height: 1.6; text-align: center; }
 :focus-visible { outline: 3px solid #0284c7; outline-offset: 2px; }
 @media (max-width: 420px) {
   .login-actions { align-items: flex-start; gap: 12px; flex-wrap: wrap; }
   .login-actions .btn-primary { width: 100%; }
+=======
+.login-help {
+  margin-top: 16px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+@media (max-width: 420px) {
+  .login-actions {
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .login-actions .btn-primary {
+    width: 100%;
+  }
+>>>>>>> develop
 }
