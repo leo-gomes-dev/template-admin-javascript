@@ -60,3 +60,51 @@ maximumFractionDigits: 2
 });
 }
 }
+
+======================segunda opção=============================
+
+// Tudo roda dentro do evento de carregamento do DOM
+document.addEventListener('DOMContentLoaded', () => {
+
+// 1. REFERÊNCIAS DOS ELEMENTOS (Mapeadas com segurança)
+const userCountEl = document.querySelector('#dashboard-user-count');
+const productCountEl = document.querySelector('#dashboard-product-count');
+const stockCountEl = document.querySelector('#dashboard-stock-count');
+const stockValueEl = document.querySelector('#dashboard-stock-value');
+
+// 2. RECUPERAÇÃO DOS DADOS DO LOCALSTORAGE
+const usuariosSalvos = localStorage.getItem('usuarios_dashboard');
+const produtosSalvos = localStorage.getItem('produtos_dashboard');
+
+const listaUsuarios = usuariosSalvos ? JSON.parse(usuariosSalvos) : [];
+const listaProdutos = produtosSalvos ? JSON.parse(produtosSalvos) : [];
+
+// 3. CÁLCULO DAS MÉTRICAS
+const totalUsuarios = listaUsuarios.length;
+const totalProdutosDiferentes = listaProdutos.length;
+
+let totalUnidadesEstoque = 0;
+let valorTotalEstoque = 0;
+
+listaProdutos.forEach((produto) => {
+const qtd = Number.parseInt(produto.qty) || 0;
+const precoLimpo = produto.preco ? produto.preco.replace('R$ ', '').trim() : '0';
+const preco = Number.parseFloat(precoLimpo) || 0;
+
+    totalUnidadesEstoque += qtd;
+    valorTotalEstoque += (qtd * preco);
+
+});
+
+// 4. INJEÇÃO DOS DADOS NO HTML
+if (userCountEl) userCountEl.textContent = totalUsuarios;
+if (productCountEl) productCountEl.textContent = totalProdutosDiferentes;
+if (stockCountEl) stockCountEl.textContent = totalUnidadesEstoque;
+
+if (stockValueEl) {
+stockValueEl.textContent = 'R$ ' + valorTotalEstoque.toLocaleString('pt-BR', {
+minimumFractionDigits: 2,
+maximumFractionDigits: 2
+});
+}
+});
