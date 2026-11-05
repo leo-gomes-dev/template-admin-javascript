@@ -157,7 +157,7 @@ th {
   transition: background-color 0.2s;
 }
 
-.bg-red {
+.btn-cancel.bg-red {
   background-color: #810220;
   border: 1px solid #480112;
 }

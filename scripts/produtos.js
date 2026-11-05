@@ -34,8 +34,6 @@ function saveData(e) {
     linhaProdutoEmEdicao = null;
     alert('Produto editado com sucesso!');
     btnSubmit.innerHTML = 'Adicionar ao Estoque';
-
-    btnSubmit.innerHTML = 'Adicionar ao Estoque';
   } else {
     // Modo Cadastro: Cria uma nova linha
     const tr = document.createElement('tr');
