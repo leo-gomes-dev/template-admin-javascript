@@ -35,7 +35,11 @@ function saveData(e) {
     const tr = document.createElement('tr');
 
     // Gera um ID simples para simular um codigo unico
-    const idGerado = '#' + Math.floor(1000 + Math.random() * 9000);
+    // const idGerado = '#' + Math.floor(1000 + Math.random() * 9000);
+
+    const tableID = tableProductsBody.querySelectorAll("tr");
+
+    const idGerado = tableID.length + 1
 
     tr.innerHTML = `
             <td>${idGerado}</td>
