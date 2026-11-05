@@ -37,7 +37,6 @@
 
 .box-body {
   padding: 15px;
-  text-align: center;
 }
 
 /* Listagem de Itens (Tabela de Produtos) */
@@ -55,7 +54,7 @@ th,
 td {
   padding: 12px 10px;
   border-bottom: 1px solid #f4f4f4;
-  text-align: left;
+  text-align: center;
   font-size: 14px;
 }
 
@@ -145,6 +144,28 @@ th {
   background-color: #008d4c;
 }
 
+.btn-cancel {
+  width: 100%;
+  color: #ffffff;
+  border: none;
+  padding: 10px;
+  margin-top: 5px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.bg-red {
+  background-color: #810220;
+  border: 1px solid #480112;
+}
+
+.bg-red:hover {
+  background-color: #480112;
+}
+
 /* Responsividade do Grid Local */
 @media (max-width: 992px) {
   .dashboard-grid {
@@ -176,18 +197,19 @@ td {
   white-space: nowrap;
 }
 
-.btn-excluir {
-  background-color: #dd4b39;
-  padding: 5px;
+.btn {
+  display: inline;
+  color: #fff;
+  padding: 8px;
+  margin-left: 3px;
   border: none;
   border-radius: 5px;
   cursor: pointer;
-  margin: 5px;
+}
+
+.btn-excluir {
+  background-color: #dd4b39;
 }
 .btn-editar {
   background-color: #bdae06;
-  padding: 5px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
 }

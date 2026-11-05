@@ -3,6 +3,7 @@ const prodForm = document.querySelector('#prod-form');
 const prodName = document.querySelector('#prod-name');
 const prodPrice = document.querySelector('#prod-price');
 const prodQty = document.querySelector('#prod-qty');
+const btnSubmit = document.querySelector('#btn-submit');
 
 // Referenciando a tabela de produtos
 const tableProductsBody = document.querySelector('#table-products-body');
@@ -23,23 +24,23 @@ function saveData(e) {
 
   if (linhaProdutoEmEdicao) {
     // Modo Edição: Atualiza a linha existente
+
     const dados = obterDadosDaLinha(linhaProdutoEmEdicao);
     dados[1].textContent = nome;
     dados[2].textContent = 'R$ ' + preco;
     dados[3].textContent = qty;
 
-    linhaProdutoEmEdicao = null; // Limpa o estado de edição
+    removerBotaoCancelar();
+    linhaProdutoEmEdicao = null;
     alert('Produto editado com sucesso!');
+    btnSubmit.innerHTML = 'Adicionar ao Estoque';
+
+    btnSubmit.innerHTML = 'Adicionar ao Estoque';
   } else {
     // Modo Cadastro: Cria uma nova linha
     const tr = document.createElement('tr');
 
-    // Gera um ID simples para simular um codigo unico
-    // const idGerado = '#' + Math.floor(1000 + Math.random() * 9000);
-
-    const tableID = tableProductsBody.querySelectorAll("tr");
-
-    const idGerado = tableID.length + 1
+    const idGerado = '#' + Math.floor(1000 + Math.random() * 9000);
 
     tr.innerHTML = `
             <td>${idGerado}</td>
@@ -47,8 +48,8 @@ function saveData(e) {
             <td>R$ ${preco}</td>
             <td>${qty}</td>
             <td>
-                <button type="button" class="btn-excluir">Excluir</button>
-                <button type="button" class="btn-editar">Editar</button>
+                <button type="button" class="btn btn-excluir">Excluir</button>
+                <button type="button" class="btn btn-editar">Editar</button>
             </td>
         `;
 
@@ -56,10 +57,10 @@ function saveData(e) {
 
     // Adiciona os eventos nos botões recém-criados
     const btnExcluir = tr.querySelector('.btn-excluir');
-    const btnEditar = tr.querySelector('.btn-editar');
+    const btnSubmit = tr.querySelector('.btn-editar');
 
     btnExcluir.addEventListener('click', () => deletar(tr));
-    btnEditar.addEventListener('click', () => editar(tr));
+    btnSubmit.addEventListener('click', () => editar(tr));
 
     alert('Produto cadastrado com sucesso!');
   }
@@ -84,6 +85,8 @@ function deletar(tr) {
   if (confirmDelete) {
     tr.remove();
     alert('Produto excluído com sucesso!');
+
+    cancelEdit();
   }
 }
 
@@ -95,12 +98,40 @@ function editar(tr) {
   // Remove o "R$ " do preço antes de jogar de volta no input numrico
   const precoLimpo = dados[2].textContent.replace('R$ ', '');
 
+  btnSubmit.innerHTML = 'Salvar';
+
+  let btnCancel = prodForm.querySelector('.btn-cancel');
+
+  if (!btnCancel) {
+    btnCancel = document.createElement('button');
+    btnCancel.classList.add('btn-cancel', 'bg-red');
+    btnCancel.textContent = 'Cancelar';
+    btnCancel.type = 'button';
+
+    btnCancel.addEventListener('click', cancelEdit);
+    prodForm.appendChild(btnCancel);
+  }
+
   prodName.value = dados[1].textContent;
   prodPrice.value = precoLimpo;
   prodQty.value = dados[3].textContent;
 }
 
-// função auxiliar -  para controlar os inputs Number
+function cancelEdit() {
+  linhaProdutoEmEdicao = null;
+  prodForm.reset();
+  btnSubmit.innerHTML = 'Adicionar ao Estoque';
+  removerBotaoCancelar();
+}
+
+function removerBotaoCancelar() {
+  const btnCancel = prodForm.querySelector('.btn-cancel');
+
+  if (btnCancel) {
+    btnCancel.remove();
+  }
+}
+
 const type = 'number';
 
 document.querySelectorAll(`input[type="${type}"]`).forEach((input) => {
