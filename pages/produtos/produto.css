@@ -159,11 +159,15 @@ th {
 
 .btn-cancel.bg-red {
   background-color: #810220;
-  border: 1px solid #480112;
+  border: 1px solid #540114 !important;
 }
 
-.bg-red:hover {
-  background-color: #480112;
+.btn-cancel.bg-red:hover {
+  background-color: #540114;
+}
+
+.btn-cancel.bg-red:focus-visible {
+  outline: none;
 }
 
 /* Responsividade do Grid Local */

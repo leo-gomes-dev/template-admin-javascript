@@ -61,9 +61,37 @@ function saveData(e) {
     btnSubmit.addEventListener('click', () => editar(tr));
 
     alert('Produto cadastrado com sucesso!');
+
+    // cadastrar no localStorage
+    salvarProdutos();
   }
 
   prodForm.reset();
+}
+
+function salvarProdutos() {
+  const linha = tableProductsBody.querySelectorAll('tr');
+
+  const dadosSalvos = localStorage.setItem('produto');
+
+  if (dadosSalvos) {
+    const produtos = [];
+
+    linha.forEach((linha) => {
+      const colunas = obterDadosDaLinha(linha);
+      if (colunas && colunas.length >= 4) {
+        produtos.push({
+          id: colunas[0].textContent,
+          nome: colunas[1].textContent,
+          preco: colunas[2].textContent,
+          qty: colunas[3].textContent,
+        });
+      }
+    });
+  }
+
+  localStorage.setItem()
+
 }
 
 // Pegar as células da linha

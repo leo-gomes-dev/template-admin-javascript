@@ -112,3 +112,4 @@ function atualizarEstatisticas() {
   if (totalUsuarios) totalUsuarios.textContent = total;
   if (totalAdmin) totalAdmin.textContent = adminCount;
 }
+

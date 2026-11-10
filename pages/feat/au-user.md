@@ -96,8 +96,8 @@ userAdmin.checked = dados[3].textContent === 'Sim';
 
 // MÓDULO DE PERSISTÊNCIA: Salva a tabela atual no LocalStorage
 function salvarNoLocalStorage() {
-const linhas = table.querySelectorAll('tr');
-const usuarios = [];
+    const linhas = table.querySelectorAll('tr');
+    const usuarios = [];
 
     linhas.forEach((linha) => {
         const colunas = obterDadosDaLinha(linha);
@@ -117,27 +117,27 @@ const usuarios = [];
 // MÓDULO DE PERSISTÊNCIA: Recupera os dados ao atualizar a página
 function carregarDadosDoLocalStorage() {
 const dadosSalvos = localStorage.getItem('usuarios_dashboard');
-if (dadosSalvos) {
-const usuarios = JSON.parse(dadosSalvos);
-table.innerHTML = ''; // Limpa a tabela antes de reconstruir
-usuarios.forEach(user => {
-adicionarLinhaNaTabela(user.name, user.email, user.admin);
-});
-}
-atualizarEstatisticas(); // Calcula os totais iniciais
+    if (dadosSalvos) {
+    const usuarios = JSON.parse(dadosSalvos);
+    table.innerHTML = ''; // Limpa a tabela antes de reconstruir
+        usuarios.forEach(user => {
+        adicionarLinhaNaTabela(user.name, user.email, user.admin);
+        });
+    }
+    atualizarEstatisticas(); // Calcula os totais iniciais
 }
 
 // Atualiza o painel visual e grava as alterações no disco local
 function atualizarEstatisticasESalvar() {
-atualizarEstatisticas();
-salvarNoLocalStorage();
+    atualizarEstatisticas();
+    salvarNoLocalStorage();
 }
 
 // ATUALIZAR AS ESTATÍSTICAS DO PAINEL
 function atualizarEstatisticas() {
-const linhas = table.querySelectorAll('tr');
-const total = linhas.length;
-let adminCount = 0;
+    const linhas = table.querySelectorAll('tr');
+    const total = linhas.length;
+    let adminCount = 0;
 
     linhas.forEach((linha) => {
         const colunas = obterDadosDaLinha(linha);

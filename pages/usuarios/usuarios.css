@@ -258,9 +258,7 @@ th {
 
 .btn-excluir {
   background-color: #dd4b39;
-<<<<<<< HEAD
   padding: 10px;
-=======
   border-radius: 8px;
   padding: 8px;
   border: none;
@@ -292,5 +290,4 @@ th {
 .btn-editar:hover {
   background-color: #845d04;
   cursor: pointer;
->>>>>>> develop
 }

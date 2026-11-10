@@ -9,7 +9,7 @@ const tableProductsBody = document.querySelector('#table-products-body');
 let linhaProdutoEmEdicao = null;
 
 // Inicialização: Carrega os produtos salvos ao abrir a página
-document.addEventListener('DOMContentLoaded', carregarDadosDoLocalStorage);
+  document.addEventListener('DOMContentLoaded', carregarDadosDoLocalStorage);
 
 if (prodForm) {
   prodForm.addEventListener('submit', saveData);
@@ -80,7 +80,7 @@ function deletar(tr) {
   const nomeProduto = celulas[1] ? celulas[1].textContent : '';
 
   const confirmDelete = confirm(
-    `Tem certeza que gostaria de deletar o produto "${nomeProduto}"?`,
+    `Tem certeza que gostaria de deletar o produto ${nomeProduto}?`,
   );
 
   if (confirmDelete) {
